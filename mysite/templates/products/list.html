@@ -1,0 +1,24 @@
+{% extends "users/base.html" %}
+
+{% block title %}Т0Vары{% endblock %}
+
+{% block content %}
+  <h2>КоТолог</h2>
+
+  <div class="products-grid">
+    {% for product in products %}
+      <article class="card">
+        <a href="{{ product.get_absolute_url }}">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="">
+          {% else %}
+            <img src="https://via.placeholder.com/300x200?text=No+image">
+          {% endif %}
+        </a>
+
+        <h3>{{ product.name }}</h3>
+        <div class="price">{{ product.price }} ₽</div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
